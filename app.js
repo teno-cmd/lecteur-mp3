@@ -109,7 +109,8 @@ const card = (cover, title, sub, props) => h(props.href ? 'a' : 'button', { clas
 const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
 const emptyState = () => h('div', { class: 'empty' }, h('h2', null, 'Ajoute ta musique'),
   h('p', null, "Choisis des MP3 dans l'app Fichiers. Ils sont copiés ici et s'écoutent sans connexion."),
-  h('button', { class: 'pill', onclick: () => pick() }, 'Ajouter des MP3'));
+  h('button', { class: 'pill', onclick: () => pick() }, 'Ajouter des MP3'),
+  h('p', { style: 'margin-top:18px' }, h('a', { class: 'pill ghost', href: '#/receive' }, 'Recevoir depuis mon PC')));
 
 const screens = {
   home() {
@@ -117,6 +118,8 @@ const screens = {
     const out = [h('div', { class: 'head' }, h('h1', null, hour < 5 || hour >= 18 ? 'Bonsoir' : 'Bonjour'), ib('plus', 'Ajouter', addSheet))];
     if (!standalone && /iPhone|iPad|iPod/.test(navigator.userAgent))
       out.push(h('p', { class: 'note' }, "Pour installer l'appli : bouton Partager de Safari, puis « Sur l'écran d'accueil ». Ouvre-la depuis son icône avant d'ajouter ta musique."));
+    if (!standalone && !/iPhone|iPad|iPod|Android/.test(navigator.userAgent))
+      out.push(h('div', { class: 'note' }, h('p', null, 'Tu es sur ton PC ? Envoie tes MP3 directement sur ton iPhone.'), h('a', { class: 'pill', href: '#/send' }, 'Envoyer vers mon téléphone')));
     if (!tracks.length) return [...out, emptyState()];
     const quick = uniq([hash('liked'), hash('all'), ...recents, ...myLists().map(c => c.hash)]).map(fromHash).filter(Boolean).slice(0, 8);
     out.push(h('div', { class: 'tiles' }, quick.map(c => h('a', { class: 'tile', href: c.hash }, collArt(c), h('span', null, c.name)))));
@@ -199,9 +202,11 @@ function render() {
   const key = location.hash || '#/home', tab = key.slice(2), c = fromHash(key);
   let nodes;
   if (['home', 'search', 'library'].includes(tab)) { lastTab = tab; nodes = screens[tab](); }
+  else if (tab === 'send' || tab === 'receive') nodes = Transfer.screen(tab);
   else if (c) nodes = screens.collection(c);
   else { location.replace('#/' + lastTab); return; }
-  view.replaceChildren(...nodes);
+  if (tab !== 'send' && tab !== 'receive') Transfer.leave();
+  if (nodes[0] !== view.firstChild) view.replaceChildren(...nodes);
   $$('nav a').forEach(a => a.hash === '#/' + lastTab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   mark();
 }
@@ -243,7 +248,9 @@ function form(title, fields, save) {
   inputs[0].focus();
 }
 function addSheet() {
-  sheet(h('h2', null, 'Ajouter'), opt('note', 'Ajouter des MP3', closing(() => pick())), opt('plus', 'Créer une playlist', () => newPlaylist()));
+  sheet(h('h2', null, 'Ajouter'), opt('note', 'Ajouter des MP3', closing(() => pick())),
+    opt('receive', 'Recevoir depuis mon PC', closing(() => goTo('#/receive'))), opt('send', 'Envoyer vers mon téléphone', closing(() => goTo('#/send'))),
+    opt('plus', 'Créer une playlist', () => newPlaylist()));
 }
 function newPlaylist(first) {
   form('Nouvelle playlist', [['Nom', `Ma playlist n° ${playlists.length + 1}`]], async name => {
@@ -364,6 +371,7 @@ async function importFiles(files, playlistId) {
   render();
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   toast([full && 'Plus assez de place', plural(added, 'titre') + ` ajouté${added > 1 ? 's' : ''}`, known && `${known} déjà présent${known > 1 ? 's' : ''}`, bad && `${bad} non lisible${bad > 1 ? 's' : ''}`].filter(Boolean).join(', '));
+  return { added, known, bad, full };
 }
 async function removeTrack(t) {
   const { id } = t, touched = playlists.filter(p => p.tracks.includes(id));
@@ -600,7 +608,12 @@ if ('mediaSession' in navigator) {
 
 /* ---------- Démarrage ---------- */
 (async () => {
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(console.error);
+  if ('serviceWorker' in navigator) {
+    // Nouvelle version installée : on recharge, sauf si une lecture ou un transfert est en cours.
+    const had = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && audio.paused && !Transfer.busy) location.reload(); });
+    navigator.serviceWorker.register('sw.js').catch(console.error);
+  }
   try {
     db = await openDb();
     [tracks, playlists] = await Promise.all([get('tracks'), get('playlists')]);

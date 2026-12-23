@@ -1,6 +1,6 @@
 // Garde l'appli elle-même hors ligne. Changer VERSION à chaque mise à jour.
-const VERSION = 'lecteur-mp3-v2';
-const FILES = ['./', 'index.html', 'style.css', 'lib.js', 'app.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+const VERSION = 'lecteur-mp3-v3';
+const FILES = ['./', 'index.html', 'style.css', 'lib.js', 'peerjs.min.js', 'transfer.js', 'app.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION)

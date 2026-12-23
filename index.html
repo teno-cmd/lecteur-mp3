@@ -39,6 +39,8 @@
   <symbol id="i-user" viewBox="0 0 24 24"><circle class="line" cx="12" cy="8" r="4"/><path class="line" d="M4.500 20.500c.5-4 3.500-6 7.500-6s7 2 7.500 6"/></symbol>
   <symbol id="i-disc" viewBox="0 0 24 24"><circle class="line" cx="12" cy="12" r="8.500"/><circle class="line" cx="12" cy="12" r="2.200"/></symbol>
   <symbol id="i-pen" viewBox="0 0 24 24"><path class="line" d="M4 20l1-4.500L16.500 4 20 7.500 8.500 19z"/></symbol>
+  <symbol id="i-receive" viewBox="0 0 24 24"><path class="line" d="M12 4v11M7 10.500l5 5 5-5M4.500 20h15"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path class="line" d="M12 15.500v-11M7 9l5-5 5 5M4.500 20h15"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><path class="line" d="M4 6.500h16M9 6V3.500h6V6M6 6.500L7 20.500h10l1-14"/></symbol>
 </svg>
 
@@ -88,6 +90,8 @@
 <input id="picker" type="file" accept=".mp3,audio/mpeg,audio/mp3,audio/*" multiple tabindex="-1" aria-hidden="true">
 <audio id="audio" preload="auto"></audio>
 <script src="lib.js"></script>
+<script src="peerjs.min.js"></script>
+<script src="transfer.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
