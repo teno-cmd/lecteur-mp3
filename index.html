@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mes MP3</title>
+<meta name="theme-color" content="#121212">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mes MP3">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg hidden>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.500v15a1 1 0 0 0 1.500.860l12.200-7.500a1 1 0 0 0 0-1.720L8.500 3.640A1 1 0 0 0 7 4.500z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="5.500" y="4" width="4.500" height="16" rx="1"/><rect x="14" y="4" width="4.500" height="16" rx="1"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 5v14a1 1 0 0 0 1.500.860L17 13.300V19h2.500V5H17v5.700L6.500 4.140A1 1 0 0 0 5 5z"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path transform="matrix(-1 0 0 1 24 0)" d="M5 5v14a1 1 0 0 0 1.500.860L17 13.300V19h2.500V5H17v5.700L6.500 4.140A1 1 0 0 0 5 5z"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path class="line" d="M3 7h3.500c5 0 6 10 11 10H21M3 17h3.500c1.700 0 2.900-1.100 3.900-2.600M13.600 9.600C14.600 8.100 15.800 7 17.500 7H21M18 4l3 3-3 3M18 14l3 3-3 3"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path class="line" d="M4 11V9.500A3.500 3.500 0 0 1 7.500 6H20M17 3l3 3-3 3M20 13v1.500a3.500 3.500 0 0 1-3.500 3.500H4M7 21l-3-3 3-3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path class="line" d="M12 4v16M4 12h16"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path class="line" d="M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path class="line" d="M5 12.500l5 5L19.500 7"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path class="line" d="M5 9l7 7 7-7"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path class="line" d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.800"/><circle cx="12" cy="12" r="1.800"/><circle cx="19" cy="12" r="1.800"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path class="tabi" d="M4 10.200L12 4l8 6.200V20h-5.500v-6h-5v6H4z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle class="line" cx="10.500" cy="10.500" r="6.500"/><path class="line" d="M15.500 15.500L21 21"/></symbol>
+  <symbol id="i-library" viewBox="0 0 24 24"><path class="line" d="M4 4v16M9.500 4v16M15 4.500L20.500 20"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path class="line" d="M12 20.500S3.500 15.600 3.500 9.300A4.600 4.600 0 0 1 12 6.900a4.600 4.600 0 0 1 8.500 2.400c0 6.300-8.500 11.200-8.500 11.200z"/></symbol>
+  <symbol id="i-hearted" viewBox="0 0 24 24"><path d="M12 21.500S2.500 16 2.500 9.300A5.600 5.600 0 0 1 12 5.300a5.600 5.600 0 0 1 9.500 4c0 6.700-9.500 12.200-9.500 12.200z"/></symbol>
+  <symbol id="i-queue" viewBox="0 0 24 24"><rect class="line" x="4" y="4.500" width="16" height="5" rx="1.500"/><path class="line" d="M4 14.500h16M4 19.500h16"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path class="line" d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 5.500L20 3v13.500a3 3 0 1 1-2-2.830V7.600L11 9.200v9.300a3 3 0 1 1-2-2.830z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle class="line" cx="12" cy="8" r="4"/><path class="line" d="M4.500 20.500c.5-4 3.500-6 7.500-6s7 2 7.500 6"/></symbol>
+  <symbol id="i-disc" viewBox="0 0 24 24"><circle class="line" cx="12" cy="12" r="8.500"/><circle class="line" cx="12" cy="12" r="2.200"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path class="line" d="M4 20l1-4.500L16.500 4 20 7.500 8.500 19z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path class="line" d="M4 6.500h16M9 6V3.500h6V6M6 6.500L7 20.500h10l1-14"/></symbol>
+</svg>
+
+<main id="view"></main>
+
+<div id="mini" hidden>
+  <button id="openPlayer" aria-label="Ouvrir le lecteur"><span class="art"></span><span class="txt"><b></b><i></i></span></button>
+  <button class="like" aria-label="Liker"><svg><use href="#i-heart"/></svg></button>
+  <button class="toggle" aria-label="Lecture"><svg><use href="#i-play"/></svg></button>
+  <div class="bar"><div></div></div>
+</div>
+
+<nav aria-label="Navigation">
+  <a href="#/home"><svg><use href="#i-home"/></svg>Accueil</a>
+  <a href="#/search"><svg><use href="#i-search"/></svg>Rechercher</a>
+  <a href="#/library"><svg><use href="#i-library"/></svg>Bibliothèque</a>
+</nav>
+
+<section id="player" aria-label="Lecteur" inert>
+  <div class="top">
+    <button id="closePlayer" aria-label="Fermer le lecteur"><svg><use href="#i-down"/></svg></button>
+    <div><small>Lecture depuis</small><b id="from"></b></div>
+    <button id="playerMore" aria-label="Options du titre"><svg><use href="#i-more"/></svg></button>
+  </div>
+  <div class="stage"><div class="art"></div></div>
+  <div class="meta"><div class="txt"><b></b><i></i></div>
+    <button class="like" aria-label="Liker"><svg><use href="#i-heart"/></svg></button></div>
+  <div class="seek">
+    <input id="seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="Position">
+    <div><span id="now">0:00</span><span id="total">0:00</span></div>
+  </div>
+  <div class="controls">
+    <button class="shuffle" aria-label="Lecture aléatoire"><svg><use href="#i-shuffle"/></svg></button>
+    <button id="prev" aria-label="Précédent"><svg><use href="#i-prev"/></svg></button>
+    <button class="toggle big" aria-label="Lecture"><svg><use href="#i-play"/></svg></button>
+    <button id="next" aria-label="Suivant"><svg><use href="#i-next"/></svg></button>
+    <button id="repeat" aria-label="Répétition"><svg><use href="#i-repeat"/></svg><em></em></button>
+  </div>
+  <div class="extra">
+    <button id="sleep" aria-label="Minuterie de sommeil"><svg><use href="#i-moon"/></svg></button>
+    <button id="queue" aria-label="File d'attente"><svg><use href="#i-queue"/></svg></button>
+  </div>
+</section>
+
+<dialog id="sheet"></dialog>
+<div id="toast" role="status"></div>
+<input id="picker" type="file" accept=".mp3,audio/mpeg,audio/mp3,audio/*" multiple tabindex="-1" aria-hidden="true">
+<audio id="audio" preload="auto"></audio>
+<script src="lib.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
